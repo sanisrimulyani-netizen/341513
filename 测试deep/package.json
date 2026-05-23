@@ -1,0 +1,12 @@
+{
+  "name": "daipao-order-system",
+  "version": "1.0.0",
+  "description": "代跑订单系统",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

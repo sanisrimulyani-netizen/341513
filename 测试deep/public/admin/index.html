@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理员后台 - 代跑订单系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">管理员后台</div>
+    <div class="user-info">
+      <span id="adminName"></span>
+      <button id="logoutBtn" class="btn small">退出</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="loginSection" class="panel auth-panel">
+      <h2>管理员登录</h2>
+      <form id="adminLoginForm" class="auth-form">
+        <label class="auth-field">
+          <span class="auth-label">用户名</span>
+          <input type="text" id="adminUser" required placeholder="请输入管理员用户名">
+        </label>
+        <label class="auth-field">
+          <span class="auth-label">密码</span>
+          <input type="password" id="adminPass" required placeholder="请输入密码">
+        </label>
+        <button type="submit" class="btn primary auth-submit">登录</button>
+      </form>
+      <p id="loginError" class="error auth-error"></p>
+    </div>
+
+    <div id="adminPanel" style="display:none">
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="announcement">公告管理</button>
+        <button class="tab-btn" data-tab="orders">每日订单</button>
+        <button class="tab-btn" data-tab="users">用户管理</button>
+        <button class="tab-btn" data-tab="schools">学校价格</button>
+      </div>
+
+      <div id="tab-announcement" class="tab-panel active panel">
+        <h2>编辑公告</h2>
+        <textarea id="announcementEdit" rows="5" style="width:100%;padding:0.75rem;border:1px solid #ddd;border-radius:6px"></textarea>
+        <button id="saveAnnouncement" class="btn primary" style="margin-top:0.75rem">保存公告</button>
+        <p id="annMsg" class="success"></p>
+      </div>
+
+      <div id="tab-orders" class="tab-panel panel">
+        <h2>每日订单</h2>
+        <div class="toolbar">
+          <label>日期 <input type="date" id="orderDate"></label>
+          <button id="loadOrders" class="btn primary">查询</button>
+          <button id="exportSelected" class="btn primary">导出选中</button>
+          <button id="exportAll" class="btn primary">导出当日全部</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="checkbox-col"><input type="checkbox" id="selectAll"></th>
+                <th>ID</th><th>用户</th><th>学校</th><th>其他学校</th><th>类型</th>
+                <th>时间</th><th>每周日期</th><th>单价</th><th>公里</th><th>金额</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-users" class="tab-panel panel">
+        <h2>用户管理</h2>
+        <div class="inline-form" style="margin-bottom:1rem">
+          <label>用户名<input type="text" id="newUsername"></label>
+          <label>密码<input type="password" id="newPassword"></label>
+          <label>初始余额<input type="number" id="newBalance" value="0" step="0.01"></label>
+          <button id="addUser" class="btn primary">添加用户</button>
+        </div>
+        <p id="userMsg" class="success"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>用户名</th><th>余额</th><th>状态</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+        <div id="transPanel" style="margin-top:1.5rem;display:none">
+          <h3>消费记录 - <span id="transUser"></span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>时间</th><th>类型</th><th>金额</th><th>余额</th><th>备注</th></tr></thead>
+              <tbody id="transTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-schools" class="tab-panel panel">
+        <h2>学校价格管理</h2>
+        <div class="inline-form" style="margin-bottom:1rem">
+          <label>学校名称<input type="text" id="newSchoolName"></label>
+          <label>晨跑单价<input type="number" id="newMorningPrice" step="0.1"></label>
+          <label>非晨跑单价<input type="number" id="newEveningPrice" step="0.1"></label>
+          <button id="addSchool" class="btn primary">添加学校</button>
+        </div>
+        <p id="schoolMsg" class="success"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>学校名称</th><th>晨跑单价</th><th>非晨跑单价</th><th>操作</th></tr>
+            </thead>
+            <tbody id="schoolsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>代跑订单系统 - 登录</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <h1>代跑订单系统</h1>
+    <p class="subtitle">客户登录</p>
+    <form id="loginForm" class="auth-form">
+      <label class="auth-field">
+        <span class="auth-label">用户名</span>
+        <input type="text" id="username" required autocomplete="username" placeholder="请输入用户名">
+      </label>
+      <label class="auth-field">
+        <span class="auth-label">密码</span>
+        <input type="password" id="password" required autocomplete="current-password" placeholder="请输入密码">
+      </label>
+      <button type="submit" class="btn primary auth-submit">登录</button>
+    </form>
+    <p id="error" class="error auth-error"></p>
+    <p class="hint">账号由管理员创建，不支持自行注册</p>
+    <div class="auth-footer">
+      <a href="/admin" class="admin-link">管理员入口</a>
+    </div>
+  </div>
+  <script src="/js/login.js"></script>
+</body>
+</html>

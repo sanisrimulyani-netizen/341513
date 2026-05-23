@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "user_id": 2,
+    "school_id": 1,
+    "other_school_name": " ",
+    "run_type": "非晨跑",
+    "start_time": "18:00",
+    "end_time": "20:00",
+    "weekly_days": "135",
+    "unit_price": 1.9,
+    "kilometers": 5,
+    "total_amount": 9.5,
+    "submit_date": "2026-05-23",
+    "created_at": "2026-05-23T09:21:40.974Z",
+    "status": "已提交"
+  },
+  {
+    "id": 2,
+    "user_id": 3,
+    "school_id": 31,
+    "other_school_name": "你好",
+    "run_type": "晨跑",
+    "start_time": "07:01",
+    "end_time": "08:02",
+    "weekly_days": "1234",
+    "unit_price": 1.3,
+    "kilometers": 60,
+    "total_amount": 78,
+    "submit_date": "2026-05-23",
+    "created_at": "2026-05-23T09:25:31.525Z",
+    "status": "已提交"
+  }
+]

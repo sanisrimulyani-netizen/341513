@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>代跑订单系统 - 提交订单</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">代跑订单提交</div>
+    <div class="user-info">
+      <span id="username"></span>
+      <span>余额: <strong id="balance">0</strong> 元</span>
+      <button id="logoutBtn" class="btn small">退出</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>公告</h2>
+      <div id="announcement" class="announcement"></div>
+    </section>
+
+    <section class="panel">
+      <h2>提交订单</h2>
+      <form id="orderForm" class="form-grid">
+        <label>选择学校
+          <select id="schoolId" required></select>
+        </label>
+
+        <label>其他学校全名
+          <input type="text" id="otherSchoolName" placeholder="仅在选择“其他学校”时填写">
+        </label>
+
+        <label>跑步类型
+          <select id="runType" required>
+            <option value="非晨跑">非晨跑</option>
+            <option value="晨跑">晨跑</option>
+          </select>
+        </label>
+
+        <div class="time-row">
+          <label>开始时间 (24小时制)
+            <input type="time" id="startTime" required>
+          </label>
+          <label>结束时间 (24小时制)
+            <input type="time" id="endTime" required>
+          </label>
+        </div>
+
+        <label>每周跑步日期 (填1234567)
+          <input type="text" id="weeklyDays" pattern="[1-7]+" placeholder="例如: 135" required>
+        </label>
+
+        <label>单价 (元/公里)
+          <input type="number" id="unitPrice" step="0.1" readonly required>
+        </label>
+
+        <label>公里数
+          <input type="number" id="kilometers" step="0.1" min="0.1" required>
+        </label>
+
+        <label>预计消费金额 (元)
+          <input type="number" id="totalAmount" step="0.01" readonly required>
+        </label>
+
+        <button type="submit" class="btn primary full">提交订单</button>
+      </form>
+      <p id="formError" class="error"></p>
+      <p id="formSuccess" class="success"></p>
+    </section>
+
+    <section class="panel">
+      <h2>我的订单</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>日期</th><th>学校</th><th>类型</th><th>时间</th><th>公里</th><th>金额</th><th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="myOrders"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/js/submit.js"></script>
+</body>
+</html>
